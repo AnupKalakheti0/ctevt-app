@@ -28,7 +28,7 @@
                         }
                     },
                     fontFamily: {
-                        'sans': ['Inter', 'system-ui', 'sans-serif']
+                        'sans': ['Poppins', 'system-ui', 'sans-serif']
                     }
                 }
             }
@@ -36,7 +36,7 @@
     </script>
     
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -292,20 +292,6 @@
             <!-- Home Screen -->
             <div id="home" class="content-page active">
                 <div class="p-6 pb-24">
-                    <!-- Welcome Section -->
-                    <div class="bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl p-6 text-white mb-6">
-                        <div class="flex items-center justify-between">
-                            <div>
-                                <h2 class="text-2xl font-bold mb-2">Welcome Back! 👋</h2>
-                                <p class="text-blue-100">Continue your chemistry journey</p>
-                            </div>
-                            <div class="text-right">
-                                <div class="text-2xl font-bold">85%</div>
-                                <div class="text-sm text-blue-200">Progress</div>
-                            </div>
-                        </div>
-                    </div>
-
                     <!-- Search Bar -->
                     <div class="mb-6">
                         <div class="relative">
@@ -316,113 +302,37 @@
                         <div id="search-results" class="mt-4 space-y-3 hidden"></div>
                     </div>
 
-                    <!-- Semester Selection -->
-                    <div class="mb-6">
-                        <h3 class="text-lg font-semibold mb-4 text-gray-900 dark:text-white">
-                            <i class="fas fa-graduation-cap mr-2 text-primary-500"></i>
-                            Choose Your Semester
-                        </h3>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <!-- First Semester -->
-                            <button onclick="selectSemester('first')" class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-lg hover:shadow-xl border border-gray-100 dark:border-slate-700 card-hover group text-left">
-                                <div class="flex items-center space-x-4">
-                                    <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl flex items-center justify-center text-white font-bold text-lg group-hover:scale-110 transition-transform">
-                                        1
-                                    </div>
-                                    <div class="flex-1">
-                                        <h4 class="text-xl font-bold text-gray-900 dark:text-white mb-1">First Semester</h4>
-                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Basic Chemistry & Atomic Structure</p>
-                                        <div class="mt-2 flex items-center text-xs text-primary-600 dark:text-primary-400">
-                                            <span>4 chapters</span>
-                                            <span class="mx-2">•</span>
-                                            <span>25 formulas</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </button>
-
-                            <!-- Second Semester -->
-                            <button onclick="selectSemester('second')" class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-lg hover:shadow-xl border border-gray-100 dark:border-slate-700 card-hover group text-left">
-                                <div class="flex items-center space-x-4">
-                                    <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-green-600 rounded-xl flex items-center justify-center text-white font-bold text-lg group-hover:scale-110 transition-transform">
-                                        2
-                                    </div>
-                                    <div class="flex-1">
-                                        <h4 class="text-xl font-bold text-gray-900 dark:text-white mb-1">Second Semester</h4>
-                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Organic Chemistry & Thermodynamics</p>
-                                        <div class="mt-2 flex items-center text-xs text-primary-600 dark:text-primary-400">
-                                            <span>3 chapters</span>
-                                            <span class="mx-2">•</span>
-                                            <span>18 formulas</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Quick Access -->
-                    <div class="mb-6">
-                        <h3 class="text-lg font-semibold mb-4 text-gray-900 dark:text-white">
-                            <i class="fas fa-bolt mr-2 text-primary-500"></i>
-                            Quick Access
-                        </h3>
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                            <button onclick="navigateTo('notes')" class="bg-white dark:bg-slate-800 p-4 rounded-xl shadow-md card-hover text-center">
-                                <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center mx-auto mb-2">
-                                    <i class="fas fa-book-open text-blue-600 dark:text-blue-400"></i>
-                                </div>
-                                <h4 class="font-medium text-gray-900 dark:text-white text-sm">Notes</h4>
-                            </button>
-
-                            <button onclick="navigateTo('questions')" class="bg-white dark:bg-slate-800 p-4 rounded-xl shadow-md card-hover text-center">
-                                <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-xl flex items-center justify-center mx-auto mb-2">
-                                    <i class="fas fa-file-alt text-purple-600 dark:text-purple-400"></i>
-                                </div>
-                                <h4 class="font-medium text-gray-900 dark:text-white text-sm">Questions</h4>
-                            </button>
-
-                            <button onclick="navigateTo('formulas')" class="bg-white dark:bg-slate-800 p-4 rounded-xl shadow-md card-hover text-center">
-                                <div class="w-12 h-12 bg-orange-100 dark:bg-orange-900/30 rounded-xl flex items-center justify-center mx-auto mb-2">
-                                    <i class="fas fa-calculator text-orange-600 dark:text-orange-400"></i>
-                                </div>
-                                <h4 class="font-medium text-gray-900 dark:text-white text-sm">Formulas</h4>
-                            </button>
-
-                            <button onclick="navigateTo('bookmarks')" class="bg-white dark:bg-slate-800 p-4 rounded-xl shadow-md card-hover text-center">
-                                <div class="w-12 h-12 bg-red-100 dark:bg-red-900/30 rounded-xl flex items-center justify-center mx-auto mb-2">
-                                    <i class="fas fa-bookmark text-red-600 dark:text-red-400"></i>
-                                </div>
-                                <h4 class="font-medium text-gray-900 dark:text-white text-sm">Saved</h4>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Recent Activity -->
-                    <div>
-                        <h3 class="text-lg font-semibold mb-4 text-gray-900 dark:text-white">
-                            <i class="fas fa-clock mr-2 text-primary-500"></i>
-                            Continue Learning
-                        </h3>
-                        <div class="space-y-3">
-                            <div class="bg-white dark:bg-slate-800 p-4 rounded-xl shadow-md border border-gray-100 dark:border-slate-700">
-                                <div class="flex items-center space-x-4">
-                                    <div class="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
-                                        <i class="fas fa-atom text-white"></i>
-                                    </div>
-                                    <div class="flex-1">
-                                        <h4 class="font-medium text-gray-900 dark:text-white">Atomic Structure</h4>
-                                        <p class="text-sm text-gray-500 dark:text-gray-400">Chapter 2 • 15 min left</p>
-                                        <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 mt-2">
-                                            <div class="bg-blue-500 h-1.5 rounded-full" style="width: 75%"></div>
-                                        </div>
-                                    </div>
-                                    <button class="px-4 py-2 bg-primary-500 text-white rounded-lg text-sm font-medium hover:bg-primary-600 transition-colors">
-                                        Continue
-                                    </button>
-                                </div>
+                    <!-- Simple Large Buttons -->
+                    <div class="grid grid-cols-1 gap-4">
+                        <button onclick="navigateTo('notes')" class="w-full p-6 rounded-2xl bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 shadow-lg text-left card-hover flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-book-open text-blue-600 dark:text-blue-400 text-xl"></i>
                             </div>
-                        </div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Notes</h3>
+                                <p class="text-gray-500 dark:text-gray-400 text-sm">Read notes offline in the app</p>
+                            </div>
+                        </button>
+
+                        <button onclick="navigateTo('formulas')" class="w-full p-6 rounded-2xl bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 shadow-lg text-left card-hover flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-orange-100 dark:bg-orange-900/30 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-calculator text-orange-600 dark:text-orange-400 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Formulas</h3>
+                                <p class="text-gray-500 dark:text-gray-400 text-sm">Important formulas at a glance</p>
+                            </div>
+                        </button>
+
+                        <button onclick="navigateTo('questions')" class="w-full p-6 rounded-2xl bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 shadow-lg text-left card-hover flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-file-alt text-purple-600 dark:text-purple-400 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Questions</h3>
+                                <p class="text-gray-500 dark:text-gray-400 text-sm">Practice past questions</p>
+                            </div>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -632,14 +542,6 @@
                     <span class="text-xs font-medium">Home</span>
                 </button>
                 
-                <button class="nav-item flex flex-col items-center p-3 rounded-2xl" onclick="navigateTo('notes')" data-tab="notes">
-                    <div class="relative">
-                        <i class="fas fa-book-open text-xl mb-1"></i>
-                        <div class="nav-indicator absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-primary-500 rounded-full"></div>
-                    </div>
-                    <span class="text-xs font-medium">Notes</span>
-                </button>
-                
                 <button class="nav-item flex flex-col items-center p-3 rounded-2xl" onclick="navigateTo('formulas')" data-tab="formulas">
                     <div class="relative">
                         <i class="fas fa-calculator text-xl mb-1"></i>
@@ -661,6 +563,6 @@
     </div>
 
     <!-- JavaScript -->
-    <script src="js/app.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
