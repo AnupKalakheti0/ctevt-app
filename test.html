@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CtevtChemNote Test</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .test-container {
+            text-align: center;
+            padding: 2rem;
+        }
+        .app-logo {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .btn {
+            margin: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <div class="app-logo">
+            <i class="fas fa-atom"></i>
+        </div>
+        <h1>CtevtChemNote Test</h1>
+        <p>Testing app functionality</p>
+        
+        <div class="mt-4">
+            <button class="btn btn-light" onclick="testBasicJS()">Test Basic JS</button>
+            <button class="btn btn-outline-light" onclick="testLocalStorage()">Test Local Storage</button>
+            <button class="btn btn-success" onclick="loadMainApp()">Load Main App</button>
+        </div>
+        
+        <div id="testResults" class="mt-4"></div>
+    </div>
+
+    <script>
+        console.log('Test page loaded');
+        
+        function testBasicJS() {
+            const results = document.getElementById('testResults');
+            results.innerHTML = '<div class="alert alert-success">JavaScript is working! ✅</div>';
+        }
+        
+        function testLocalStorage() {
+            try {
+                localStorage.setItem('test', 'working');
+                const test = localStorage.getItem('test');
+                localStorage.removeItem('test');
+                
+                const results = document.getElementById('testResults');
+                results.innerHTML = '<div class="alert alert-success">Local Storage is working! ✅</div>';
+            } catch (error) {
+                const results = document.getElementById('testResults');
+                results.innerHTML = '<div class="alert alert-danger">Local Storage failed: ' + error + '</div>';
+            }
+        }
+        
+        function loadMainApp() {
+            window.location.href = 'www/index.html';
+        }
+        
+        // Test CSS loading
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM loaded, testing CSS...');
+            const computedStyle = window.getComputedStyle(document.body);
+            const fontFamily = computedStyle.fontFamily;
+            console.log('Font family:', fontFamily);
+            
+            if (fontFamily.includes('Inter')) {
+                console.log('Google Fonts loaded successfully');
+            } else {
+                console.log('Google Fonts may not have loaded');
+            }
+        });
+    </script>
+</body>
+</html>
